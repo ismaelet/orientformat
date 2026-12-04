@@ -54,6 +54,7 @@ class StudentsRelationManager extends RelationManager
                                 ->whereKeyNot($this->getOwnerRecord()->getKey())
                                 ->where(fn (Builder $query) => $query
                                     ->where('name', 'like', "%{$search}%")
+                                    ->when(ctype_digit($search), fn (Builder $query) => $query->orWhere('id', $search))
                                     ->orWhere('code', 'like', "%{$search}%")
                                     ->orWhereHas('school', fn (Builder $query) => $query->where('name', 'like', "%{$search}%")))
                                 ->with('school')
