@@ -13,7 +13,9 @@ test('concept answers are scored once and case insensitively', function (): void
     $helper = new RicordareConcettiHelper;
     $concepts = $helper->concepts();
 
-    expect($helper->calculatePercentage([42, ...$concepts]))->toBe(100)
+    expect($concepts)->toHaveCount(14)
+        ->and($concepts[13])->toBe('insediamenti')
+        ->and($helper->calculatePercentage([42, ...$concepts]))->toBe(100)
         ->and($helper->calculatePercentage([
             42,
             ...array_map('strtoupper', $concepts),
@@ -22,7 +24,7 @@ test('concept answers are scored once and case insensitively', function (): void
             42,
             ...array_slice($concepts, 0, 12),
             $concepts[0],
-        ]))->toBe(92);
+        ]))->toBe(86);
 });
 
 test('completed legacy concept results use the stored additional answers', function (): void {

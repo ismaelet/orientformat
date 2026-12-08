@@ -14,6 +14,7 @@ define('_CONCEPTS', [
     __('tests.55-concept-11'),
     __('tests.55-concept-12'),
     __('tests.55-concept-13'),
+    __('tests.55-concept-14'),
 ]);
 
 use Illuminate\Support\Facades\Auth;

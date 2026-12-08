@@ -2175,3 +2175,4 @@ nell’e-portfolio.',
     'problemi-problem-gruppo-question-24' => 'Mi accorgo subito se in un gruppo c’è qualcosa che non va e propongo di discuterne',
 ];
     '55-result' => 'Hai ricordato il <strong>:percentage%</strong> dei concetti in <strong>:time</strong>.',
+    '55-concept-14' => 'insediamenti',

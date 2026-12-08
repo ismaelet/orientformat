@@ -2014,3 +2014,4 @@ return [
     'problemi-problem-gruppo-question-24' => 'I immediately notice if something is wrong in a group and suggest discussing it',
 ];
     '55-result' => 'You remembered <strong>:percentage%</strong> of the concepts in <strong>:time</strong>.',
+    '55-concept-14' => 'settlements',
