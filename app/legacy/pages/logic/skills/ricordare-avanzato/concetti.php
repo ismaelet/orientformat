@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Legacy\LogicManager\TestLogic;
+
 define('_CONCEPTS', [
     __('tests.55-concept-1'),
     __('tests.55-concept-2'),
@@ -14,11 +18,8 @@ define('_CONCEPTS', [
     __('tests.55-concept-11'),
     __('tests.55-concept-12'),
     __('tests.55-concept-13'),
+    __('tests.55-concept-14'),
 ]);
-
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Legacy\LogicManager\TestLogic;
 
 $legacyTest = legacy_test();
 
@@ -71,4 +72,3 @@ TestLogic::setParameterCount($count)
             return round($rightN / $count * 100);
         }
     );
-    __('tests.55-concept-14'),
