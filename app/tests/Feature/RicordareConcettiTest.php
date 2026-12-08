@@ -24,7 +24,14 @@ test('concept answers are scored once and case insensitively', function (): void
             42,
             ...array_slice($concepts, 0, 12),
             $concepts[0],
-        ]))->toBe(86);
+        ]))->toBe(86)
+        ->and($helper->calculatePercentage([
+            42,
+            $concepts[0],
+            '',
+            '',
+            $concepts[3],
+        ]))->toBe(14);
 });
 
 test('completed legacy concept results use the stored additional answers', function (): void {

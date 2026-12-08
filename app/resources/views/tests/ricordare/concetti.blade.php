@@ -148,7 +148,6 @@
 							name="field[]"
 							:value="$answer"
 							maxlength="40"
-							:required="!$completed"
 							:readonly="$completed"
 							@class([
 								'concept-answer js-field',
@@ -172,7 +171,6 @@
 			<div class="mt-10 grid justify-items-center gap-4">
 				<x-test.button
 					:$test
-					:progressive="!$completed"
 					class="w-full"
 				/>
 

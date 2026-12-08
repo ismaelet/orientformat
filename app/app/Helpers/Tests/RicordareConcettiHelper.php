@@ -104,11 +104,14 @@ class RicordareConcettiHelper implements TestHelperInterface
         $validated = $request->validate([
             'memorization_time' => ['required', 'integer', 'min:0'],
             'field' => ['required', 'array', 'size:'.count($this->concepts())],
-            'field.*' => ['required', 'string', 'max:40'],
+            'field.*' => ['nullable', 'string', 'max:40'],
         ]);
 
         $duration = (int) $validated['memorization_time'];
-        $answers = array_map($this->cleanAnswer(...), $validated['field']);
+        $answers = array_map(
+            fn (?string $answer): string => $this->cleanAnswer($answer ?? ''),
+            $validated['field']
+        );
 
         $test->storeResult(
             student: $student,
