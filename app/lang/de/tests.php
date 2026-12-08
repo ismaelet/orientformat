@@ -1937,3 +1937,4 @@ return [
     'problemi-problem-gruppo-question-23' => 'Oft bemerke ich, dass Ergebnisse überschätzt oder Konsequenzen unterschätzt werden',
     'problemi-problem-gruppo-question-24' => 'Ich merke sofort, wenn in einer Gruppe etwas nicht stimmt, und schlage vor, darüber zu sprechen',
 ];
+    '55-result' => 'Du hast <strong>:percentage%</strong> der Konzepte in <strong>:time</strong> erinnert.',
