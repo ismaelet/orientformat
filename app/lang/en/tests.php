@@ -2015,3 +2015,4 @@ return [
 ];
     '55-result' => 'You remembered <strong>:percentage%</strong> of the concepts in <strong>:time</strong>.',
     '55-concept-14' => 'settlements',
+    '56-mobile-warning' => 'This graph cannot be displayed on mobile devices',

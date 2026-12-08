@@ -2176,3 +2176,4 @@ nell’e-portfolio.',
 ];
     '55-result' => 'Hai ricordato il <strong>:percentage%</strong> dei concetti in <strong>:time</strong>.',
     '55-concept-14' => 'insediamenti',
+    '56-mobile-warning' => 'Questo grafico non può essere visualizzato su dispositivi mobile',

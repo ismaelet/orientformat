@@ -1939,3 +1939,4 @@ return [
 ];
     '55-result' => 'Du hast <strong>:percentage%</strong> der Konzepte in <strong>:time</strong> erinnert.',
     '55-concept-14' => 'Siedlungen',
+    '56-mobile-warning' => 'Diese Grafik kann auf Mobilgeräten nicht angezeigt werden',
