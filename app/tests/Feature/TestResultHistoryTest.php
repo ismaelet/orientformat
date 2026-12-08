@@ -132,6 +132,21 @@ test('modern submissions replace the current result and preserve section progres
     ]);
 });
 
+test('skipped modern submissions remain incomplete and do not calculate a completed score', function (): void {
+    $this->test->storeResult(
+        $this->student,
+        ['partial'],
+        7,
+        Request::create('/'),
+        completed: false
+    );
+    $this->student->unsetRelation('test_results');
+
+    expect($this->student->testResult($this->test)->completed())->toBeFalse()
+        ->and($this->student->testResult($this->test)->percentage)->toBe(0)
+        ->and($this->student->testResult($this->test)->result)->toBe('partial');
+});
+
 test('section progress atomically creates and updates a single result', function (): void {
     $section = $this->test->section;
     $results = fn () => DB::table('results_sections')

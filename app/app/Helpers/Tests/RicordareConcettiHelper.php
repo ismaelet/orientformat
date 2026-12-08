@@ -141,7 +141,9 @@ class RicordareConcettiHelper implements TestHelperInterface
             $student->unsetRelation('test_results');
             $test->section->updateProgress($student);
 
-            return redirect()->to($test->nextUrl($student));
+            return redirect()->to(
+                $test->nextUrl($student, showReview: false)
+            );
         });
     }
 

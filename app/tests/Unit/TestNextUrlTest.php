@@ -58,3 +58,17 @@ test('review takes priority over recap navigation', function (): void {
 
     expect($test->nextUrl(Mockery::mock(Student::class)))->toBe('/review');
 });
+
+test('skipping bypasses the review result', function (): void {
+    $test = Mockery::mock(Test::class)->makePartial();
+    $test->reviewResult = true;
+    $next = Mockery::mock(Test::class)->makePartial();
+    $next->shouldReceive('url')->andReturn('/next');
+    $section = Mockery::mock(Section::class)->makePartial();
+    $test->setRelation('section', $section);
+    $test->shouldReceive('nextTest')->once()->andReturn($next);
+    $student = Mockery::mock(Student::class);
+    $student->shouldReceive('hasCompletedSection')->with($section)->andReturnFalse();
+
+    expect($test->nextUrl($student, showReview: false))->toBe('/next');
+});

@@ -105,15 +105,17 @@ class TestController extends Controller
         // Default submission handling
         $fields = $request->input('field', []);
         $timePassed = $request->integer('speed', 0);
+        $completed = ! $request->boolean('skip');
 
         $test->storeResult(
             student: $student,
             fields: $fields,
             timePassed: $timePassed,
-            request: $request
+            request: $request,
+            completed: $completed
         );
 
-        return redirect()->to($test->nextUrl($student));
+        return redirect()->to($test->nextUrl($student, showReview: $completed));
     }
 
     /**
@@ -149,13 +151,23 @@ class TestController extends Controller
         // test-next templates save the result themselves while the logic loads
         if ($test->template === 'test-next') {
             return redirect()->to(
-                $request->has('review') ? $test->url() : $test->nextUrl($student)
+                $request->has('review')
+                    ? $test->url()
+                    : $test->nextUrl(
+                        $student,
+                        showReview: ! $request->boolean('skip')
+                    )
             );
         }
 
         // A completed test should advance without saving again
         if ($legacyTest->completed) {
-            return redirect()->to($test->nextUrl($student));
+            return redirect()->to(
+                $test->nextUrl(
+                    $student,
+                    showReview: ! $request->boolean('skip')
+                )
+            );
         }
 
         // Get submitted fields
@@ -179,7 +191,12 @@ class TestController extends Controller
             return redirect()->to($test->url());
         }
 
-        return redirect()->to($test->nextUrl($student));
+        return redirect()->to(
+            $test->nextUrl(
+                $student,
+                showReview: ! $request->boolean('skip')
+            )
+        );
     }
 
     /**

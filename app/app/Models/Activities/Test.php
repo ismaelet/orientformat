@@ -254,15 +254,20 @@ class Test extends Model
     /**
      * Store the result of the test
      */
-    public function storeResult(Student|Teacher $student, array $fields, int $timePassed, Request $request): void
-    {
-        DB::transaction(function () use ($student, $fields, $timePassed, $request) {
+    public function storeResult(
+        Student|Teacher $student,
+        array $fields,
+        int $timePassed,
+        Request $request,
+        bool $completed = true
+    ): void {
+        DB::transaction(function () use ($student, $fields, $timePassed, $request, $completed) {
             TestResult::replaceCurrent([
                 'studentId' => $student->id,
                 'testId' => $this->id,
                 'result' => implode(',', $fields),
-                'percentage' => $this->calcPercentage($fields),
-                'completed' => true,
+                'percentage' => $completed ? $this->calcPercentage($fields) : 0,
+                'completed' => $completed,
                 'speed' => $timePassed,
             ]);
 
@@ -328,9 +333,11 @@ class Test extends Model
     /**
      * Get the next URL after completing the test
      */
-    public function nextUrl(Student|Teacher $student): string
-    {
-        if ($this->reviewResult) {
+    public function nextUrl(
+        Student|Teacher $student,
+        bool $showReview = true
+    ): string {
+        if ($showReview && $this->reviewResult) {
             return $this->url();
         }
 
