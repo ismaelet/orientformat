@@ -57,7 +57,7 @@ html {
 #content .attention-strategies__table-wrap {
   border: var(--border);
   border-radius: 0.75rem;
-  box-shadow: 0 0.75rem 1.5rem -1.25rem var(--color-secondary-400);
+  box-shadow: 0 0.75rem 3.25rem -1.25rem alpha(from var(--color-secondary-400) / 30%);
   margin-block: 1.5rem 2.5rem;
   overflow-x: auto;
 }
