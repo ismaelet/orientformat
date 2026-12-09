@@ -82,7 +82,7 @@
                 </tr>
                 <tr>
                     <th scope="row">3</th>
-                    <td>In classe mi succede di parlare a lungo con alcuni alunni circa i loro comportamenti negativi.</td>
+                    <td>In classe evito di parlare con uno studente circa i suoi comportamenti negativi.</td>
                     <td></td>
                     <td></td>
                     <td></td>
