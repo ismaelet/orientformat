@@ -46,6 +46,14 @@
 
     <div class="attention-strategies__table-wrap">
         <table class="attention-strategies__table">
+            <colgroup>
+                <col class="attention-strategies__number-column">
+                <col class="attention-strategies__statement-column">
+                <col class="attention-strategies__answer-column">
+                <col class="attention-strategies__answer-column">
+                <col class="attention-strategies__answer-column">
+                <col class="attention-strategies__answer-column">
+            </colgroup>
             <thead>
                 <tr>
                     <th colspan="2" scope="col">Mi accade…</th>
@@ -237,6 +245,14 @@
 
     <div class="attention-strategies__table-wrap">
         <table class="attention-strategies__table">
+            <colgroup>
+                <col class="attention-strategies__number-column">
+                <col class="attention-strategies__statement-column">
+                <col class="attention-strategies__answer-column">
+                <col class="attention-strategies__answer-column">
+                <col class="attention-strategies__answer-column">
+                <col class="attention-strategies__answer-column">
+            </colgroup>
             <thead>
                 <tr>
                     <th colspan="2" scope="col">Mi accade…</th>
