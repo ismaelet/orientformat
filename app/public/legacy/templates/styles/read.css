@@ -50,6 +50,74 @@ html {
   }
 }
 
+#content .attention-strategies {
+  padding-inline: 0;
+}
+
+#content .attention-strategies__table-wrap {
+  margin-block: 1.5rem 2.5rem;
+  overflow-x: auto;
+}
+
+#content .attention-strategies__table {
+  border-collapse: collapse;
+  min-width: 48rem;
+  width: 100%;
+  color: var(--color-neutral-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  table-layout: fixed;
+}
+
+#content .attention-strategies__table th,
+#content .attention-strategies__table td {
+  border: var(--border);
+  padding: 0.45rem 0.6rem;
+  vertical-align: middle;
+}
+
+#content .attention-strategies__table thead th {
+  background-color: var(--color-surface-700);
+  color: var(--color-neutral-50);
+  font-weight: 700;
+  text-align: center;
+}
+
+#content .attention-strategies__table thead th:nth-child(n + 2) {
+  width: 8%;
+  height: 7.5rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+#content .attention-strategies__table thead th:first-child {
+  width: 68%;
+  text-align: left;
+}
+
+#content .attention-strategies__table tbody th {
+  width: 4%;
+  text-align: center;
+}
+
+#content .attention-strategies__table tbody td:not(:first-of-type) {
+  width: 8%;
+}
+
+#content .attention-strategies__table tbody td:first-of-type {
+  width: 64%;
+  text-align: left;
+}
+
+#content .attention-strategies__table tfoot th {
+  text-align: right;
+}
+
+#content .attention-strategies__table tfoot td {
+  text-align: center;
+  white-space: nowrap;
+}
+
 /* Glossary */
 #glossary {
   margin-top: 5rem;
@@ -118,5 +186,17 @@ html {
   #print,
   .button {
     display: none !important;
+  }
+
+  #content .attention-strategies__table-wrap {
+    overflow: visible;
+  }
+
+  #content .attention-strategies__table tr {
+    break-inside: avoid;
+  }
+
+  #content .attention-strategies__table thead {
+    display: table-header-group;
   }
 }

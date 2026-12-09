@@ -38,6 +38,202 @@
 <h1 class="section-title">Prima di tutto acquisire consapevolezza</h1>
 <p class="text">L’acquisizione di strategie di autoregolazione attenzionale richiede necessariamente che ci si renda conto delle proprie prestazioni e difficoltà, non solo attraverso valutazioni esplicite da parte di qualcun altro, ma anche attraverso forme di automonitoraggio. L’acquisizione di una maggiore consapevolezza sull’eventuale problema è la premessa indispensabile per scoprire strategie efficaci ad inibire le interferenze, a vigilare, a selezionare gli stimoli e a spostarsi in modo flessibile su quelli più adeguati ai compiti del momento e alla costruzione stessa della nostra <a href="#g-personalita" class="link">personalità</a>.</p>
 
+<h1 class="section-title">Le strategie dell’insegnante</h1>
+<p class="text">Le riflessioni precedenti riguardano le persone in generale e gli studenti in particolare. Ma che cosa può fare l’insegnante per favorire l’attenzione degli studenti? Oppure, per converso, quali errori dovrebbe evitare?</p>
+
+<div class="subsection attention-strategies">
+    <h2 class="section-title">Strategie didattiche funzionali all’attenzione</h2>
+
+    <div class="attention-strategies__table-wrap">
+        <table class="attention-strategies__table">
+            <thead>
+                <tr>
+                    <th colspan="2" scope="col">Mi accade…</th>
+                    <th scope="col">Molto</th>
+                    <th scope="col">Abbastanza</th>
+                    <th scope="col">Poco</th>
+                    <th scope="col">Per niente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>Fisso poche regole di comportamento, ma chiare e condivise.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>Dispongo i banchi in modo tale da favorire da parte di tutti l’interazione diretta col mio sguardo.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">3</th>
+                    <td>In classe mi succede di parlare a lungo con alcuni alunni circa i loro comportamenti negativi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">4</th>
+                    <td>Cerco frequentemente il contatto oculare con gli alunni che si distraggono più facilmente.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">5</th>
+                    <td>Tengo un tono di voce pacato ma facilmente udibile, il più possibile vario.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">6</th>
+                    <td>Mi muovo nella classe e staziono più a lungo vicino agli alunni con problemi d’attenzione.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">7</th>
+                    <td>Cerco di catturare l’interesse scegliendo problematiche o argomenti significativi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">8</th>
+                    <td>Chiarisco anticipatamente gli obiettivi, le fasi e le attività.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">9</th>
+                    <td>Cerco di creare aspettative, partendo dalle conoscenze, dai dubbi e dalle ipotesi degli alunni.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">10</th>
+                    <td>Colgo gli indizi di distrazione e vario le attività.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">11</th>
+                    <td>Cerco sempre un doppio veicolo comunicativo: voce e uso della lavagna, parole e schemi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">12</th>
+                    <td>Sottolineo le prestazioni attentive positive, anche i progressi piccoli, se effettivamente ci sono.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">13</th>
+                    <td>Insegno a prendere semplici appunti e richiedo che siano una pratica abituale.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">14</th>
+                    <td>Organizzo verifiche immediate: brevi domande alle quali rispondere per iscritto (poi raccolgo e controllo le risposte).</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">15</th>
+                    <td>Presuppongo che durante le ore di lezione gli alunni siano sempre attenti a ciò che si fa.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">16</th>
+                    <td>Interrompo la spiegazione o il dialogo quando non colgo una buona attenzione del gruppo.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">17</th>
+                    <td>Cerco sempre di collegare gli argomenti alle esperienze vissute dai ragazzi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">18</th>
+                    <td>Richiedo di togliere dal banco quello che non serve per la lezione.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">19</th>
+                    <td>Cerco di concludere sempre l’argomento al termine della lezione.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">20</th>
+                    <td>Faccio emergere le strategie più efficaci per pianificare i compiti e lo studio a casa.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="2" scope="row">Moltiplica la somma della colonna</th>
+                    <td>x 3 tot.</td>
+                    <td>x 2 tot.</td>
+                    <td>x 1 tot.</td>
+                    <td>tot = 0</td>
+                </tr>
+                <tr>
+                    <th colspan="5" scope="row">Totale complessivo</th>
+                    <td>su 60</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
 <p class="foot">
     1 Shallice T.,1988, <span class="italic">From Neuropsychology to Mental Structure</span>, Cambridge, Cambridge University Press, (tr. it. , <span class="italic">Neuropsicologia e struttura della mente</span>, Bologna, Il Mulino, 1990)<br>
     2 Si veda in particolare Thomas L. e Chess S., <span class="italic">The New York longitudinal study: From infancy to early adult life</span>, In R.<br>Plomin e J. Dunn (a cura di), <span class="italic">The study of temperament: Changes, continuities and challenges</span>, Hillsdale, NJ, Erlbaum, 1986.<br>
