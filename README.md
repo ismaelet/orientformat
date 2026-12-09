@@ -133,6 +133,12 @@ To format source code, use `vendor/bin/pint` for PHP and `pnpm format` for front
 
 Before deploying, confirm the application image, database access, persistent volumes, backups, asset build, and required Laravel configuration. Database changes should be planned and backed up independently of application deployment.
 
+The production image runs `php artisan filament:assets` after package discovery to
+publish JavaScript, CSS, and fonts from the installed Filament packages. Keep this
+step when building with Composer's `--no-scripts`: stale published assets can break
+table actions and notifications even when the PHP code is up to date. Rebuild and
+redeploy the image to apply this fix to an existing deployment.
+
 The test-result history migration moves older results into `results_tests_archive`
 and keeps the highest result ID for each student and test in `results_tests`. Pause
 test-result writes while deploying both the migration and matching application code.

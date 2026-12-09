@@ -4,25 +4,33 @@ use App\Livewire\Administrator\Student\Table;
 use App\Models\Schools\SchoolClass;
 use App\Models\User;
 use App\Models\User\Student;
+use App\Models\User\Teacher;
 use Filament\Actions\Testing\TestAction;
+use Filament\Notifications\NotificationMailbox;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 
 test('student table resets passwords to twelve lowercase letters and digits', function (): void {
     $this->actingAs(User::factory()->create(['admin_level' => 2]));
-    $class = SchoolClass::factory()->create();
+    $teacher = Teacher::factory()->forUser(User::factory()->create())->create();
+    $class = SchoolClass::factory()->create(['referentId' => $teacher->user_id]);
     $user = User::factory()->create();
-    $student = Student::create([
+    Student::create([
         'id' => $user->id,
         'userId' => $user->id,
         'schoolClassId' => $class->id,
     ]);
+    $student = Student::where('userId', $user->id)->firstOrFail();
     $oldRememberToken = $user->remember_token;
 
     Livewire::test(Table::class, ['class' => $class])
-        ->callAction(TestAction::make('resetPassword')->table($student));
+        ->mountAction(TestAction::make('resetPassword')->table($student))
+        ->assertActionMounted(TestAction::make('resetPassword')->table($student))
+        ->callMountedAction();
 
-    $notifications = session('filament.claimed_notifications') ?? session('filament.notifications');
+    $mailbox = app(NotificationMailbox::class);
+    $mailbox->flush();
+    $notifications = $mailbox->pull();
     $body = collect($notifications)->firstWhere('title', 'Password generata')['body'];
     preg_match('/<span[^>]*>(.*?)<\/span>/', $body, $matches);
     $password = $matches[1];

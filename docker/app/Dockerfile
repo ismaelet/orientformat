@@ -70,6 +70,7 @@ RUN mkdir -p \
        storage bootstrap/cache
 
 RUN rm -f bootstrap/cache/*.php \
-    && php artisan package:discover --ansi
+    && php artisan package:discover --ansi \
+    && php artisan filament:assets --ansi
 
 EXPOSE 80
