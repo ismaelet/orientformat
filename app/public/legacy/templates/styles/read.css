@@ -98,8 +98,8 @@ html {
 
 #content .attention-strategies__table thead th:nth-child(n + 2) {
   height: 7.5rem;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  text-orientation: mixed;
+  writing-mode: sideways-lr;
 }
 
 #content .attention-strategies__table thead th:first-child {
