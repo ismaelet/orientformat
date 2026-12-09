@@ -232,6 +232,197 @@
             </tfoot>
         </table>
     </div>
+
+    <h2 class="section-title">Strategie didattiche disfunzionali per l’attenzione</h2>
+
+    <div class="attention-strategies__table-wrap">
+        <table class="attention-strategies__table">
+            <thead>
+                <tr>
+                    <th colspan="2" scope="col">Mi accade…</th>
+                    <th scope="col">Molto</th>
+                    <th scope="col">Abbastanza</th>
+                    <th scope="col">Poco</th>
+                    <th scope="col">Per niente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>In classe mi succede di parlare a lungo con alcuni alunni circa i loro comportamenti negativi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>Non mi importa cosa c’è sopra o sotto il banco, l’importante è che si stia attenti.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">3</th>
+                    <td>Presuppongo che durante le ore di lezione gli alunni siano sempre attenti a ciò che si fa.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">4</th>
+                    <td>Dispongo i banchi a file per limitare l’interazione fra gli alunni.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">5</th>
+                    <td>Non concordo alcuna modalità di gestione con l’insegnante di sostegno.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">6</th>
+                    <td>Alzo spesso il tono di voce per richiamare l’attenzione.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">7</th>
+                    <td>Detto spesso appunti spiegandoli oralmente.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">8</th>
+                    <td>Spesso mi ritrovo a trattare argomenti che penso io stesso/a siano poco utili o troppo complessi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">9</th>
+                    <td>Continuo a ripetere che cosa non va nel comportamento della classe.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">10</th>
+                    <td>Occupo per tutta la lezione una posizione fissa, ad esempio seduto/a dietro la cattedra.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">11</th>
+                    <td>Mi viene spontaneo allargare il discorso e allontanarmi dall’argomento principale.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">12</th>
+                    <td>Spesso mi ritrovo a rispondere con ampiezza alle richieste degli alunni più bravi.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">13</th>
+                    <td>Il mio tono di voce è spesso basso e monocorde.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">14</th>
+                    <td>Lascio al caso o alla “navigazione a vista” la gestione della lezione.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">15</th>
+                    <td>Quando mi rivolgo alla classe, mi viene spontaneo guardare in faccia gli alunni più attenti e diligenti.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">16</th>
+                    <td>Utilizzo molto tempo per le interrogazioni individuali.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">17</th>
+                    <td>Punteggio spesso la mia lezione con richiami agli alunni più disattenti o disturbanti.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">18</th>
+                    <td>Punisco spesso, anche se poi mi dimentico frequentemente di verificare che la punizione sia stata svolta.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">19</th>
+                    <td>Se qualcuno continua a distrarsi lo lascio al suo destino e mi concentro di più sugli alunni disponibili.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row">20</th>
+                    <td>Lascio passare un certo tempo (anche parecchi giorni) tra spiegazione e verifica.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="2" scope="row">Moltiplica la somma della colonna</th>
+                    <td>x 0 tot.</td>
+                    <td>x 1 tot.</td>
+                    <td>x 2 tot.</td>
+                    <td>x 3 tot.</td>
+                </tr>
+                <tr>
+                    <th colspan="5" scope="row">Totale complessivo</th>
+                    <td>su 60</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
 </div>
 
 <p class="foot">
