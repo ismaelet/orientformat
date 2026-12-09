@@ -61,15 +61,17 @@
   --color-transition-400: hsl(343, 48%, 53%);
   --color-transition-500: hsl(343, 48%, 33%);
 
-  --color-success-100: hsl(145deg 63% 90%);
-  --color-success-200: hsl(145deg 63% 75%);
-  --color-success-400: hsl(145deg 63% 40%);
-  --color-success-500: hsl(145deg 63% 30%);
+  --color-success-100: var(--color-green-200);
+  --color-success-200: var(--color-green-300);
+  --color-success-300: var(--color-green-400);
+  --color-success-400: var(--color-green-500);
+  --color-success-500: var(--color-green-600);
 
-  --color-error-100: hsl(0deg 100% 90%);
-  --color-error-200: hsl(0deg 100% 75%);
-  --color-error-400: hsl(0deg 100% 50%);
-  --color-error-500: hsl(0deg 100% 30%);
+  --color-error-100: var(--color-red-200);
+  --color-error-200: var(--color-red-300);
+  --color-error-300: var(--color-red-400);
+  --color-error-400: var(--color-red-500);
+  --color-error-500: var(--color-red-600);
 
   --color-neutral-50: #fff;
   --color-neutral-300: var(--color-slate-400);
