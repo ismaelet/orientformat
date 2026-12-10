@@ -1,3 +1,4 @@
+import { all, ready, setField, bindMatching } from "../../../dom.js";
 import leaderLineUrl from "leader-line/leader-line.min.js?url";
 
 const connections = [
@@ -116,3 +117,17 @@ script.addEventListener("load", async () => {
   });
 });
 document.head.append(script);
+
+ready(() => {
+  all(".concept-graph__box:has(.js-field)").forEach((box) => box.classList.add("droppable"));
+  bindMatching({
+    sources: ".concept-graph__choice",
+    targets: ".concept-graph__box:has(.js-field)",
+    updated: () => {
+      all(".concept-graph__box.droppable .js-field").forEach((field) => {
+        if (field.value === "0") setField(field, "");
+      });
+      lines.forEach((line) => line.position());
+    },
+  });
+});

@@ -429,7 +429,7 @@ return [
     'description-52' => 'Here are the results of your self-assessment.<br><br>When you want, you can compare them with someone who knows you well and repeat the assessment.',
     'description-54' => 'The figure below is the model. Try to remember the shapes it is made of. After clicking <strong>Start</strong>, six other figures will appear one after the other for a few seconds. Try to identify which one is identical to the model and note the corresponding number. At the end of the activity, you will be asked to enter the number of the identical figure.',
     'description-55' => "In study, it is often necessary to remember many concepts, even very abstract ones. We propose 14 concepts: how long do you take to memorize them all without missing any? When you're ready, press \"Start\" to make them appear. When you think you’ve memorized them all, press \"Stop\" to make them disappear and then write them down in any order you prefer.",
-    'description-56' => 'What was proposed is just an example. The proposed concepts could be grouped based on logical links, creating this scheme. This allows us to set two rules for better memorization: - Material that is actively processed is understood and remembered more. - Focusing on how to remember, and what strategy to follow, helps with memorization.',
+    'description-56' => 'Concepts are remembered better when they are reworked, for example by trying to establish logical connections. Insert the missing concepts into the map by dragging them with the mouse. You will thus create a diagram that unifies them.',
     'description-58' => '',
     'description-59' => 'Here you can check the results of your self-assessment.<br><br>If possible, you can redo the questionnaire with someone who knows you well.',
     'description-60' => '',
@@ -902,6 +902,9 @@ return [
     '55-concept-13' => 'transportation',
     '55-concept-14' => 'settlements',
     '55-result' => 'You remembered <strong>:percentage%</strong> of the concepts in <strong>:time</strong>.',
+    '56-correct' => 'Correct',
+    '56-incorrect' => 'Incorrect',
+    '56-no-answer' => 'No saved answer',
     '56-mobile-warning' => 'This graph cannot be displayed on mobile devices',
 
     '61-question-1' => 'I look for ideas',
