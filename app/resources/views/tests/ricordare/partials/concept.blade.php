@@ -1,5 +1,5 @@
 @if ($completed && ! $box['fixed'])
-    <p class="concept-graph__concept" data-correct="{{ $box['correct'] ? 'true' : 'false' }}">
+    <p @if ((int) $test->id === 56) data-example-text="{{ $box['exampleText'] }}" @endif class="concept-graph__concept" data-correct="{{ $box['correct'] ? 'true' : 'false' }}">
         {{ $box['text'] }}
         <span class="sr-only">{{ $box['correct'] ? __('tests.56-correct') : __('tests.56-incorrect') }}</span>
     </p>

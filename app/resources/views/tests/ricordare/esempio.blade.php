@@ -15,6 +15,20 @@
             border-color: var(--color-success-500);
         }
 
+        [data-example='true'] .concept-graph__box--left:has([data-correct='true']) {
+            background-color: var(--color-tertiary-300);
+            border-color: var(--color-tertiary-300);
+        }
+
+        [data-example='true'] .concept-graph__box--right:has([data-correct='true']) {
+            background-color: var(--color-secondary-300);
+            border-color: var(--color-secondary-300);
+
+            p {
+                color: var(--color-neutral-heading);
+            }
+        }
+
         .concept-graph__box:has([data-correct='false']) {
             background-color: var(--color-error-500);
             border-color: var(--color-error-500);
@@ -142,7 +156,23 @@
 @endPushOnce
 
 <x-layouts.test :$title :$test>
-    <x-test.title :$test class="mt-8" />
+    @if ($completed && (int) $test->id === 56)
+        <x-test.title :$test description="" class="mt-8" />
+        <div class="border-neutral-border text-neutral-text mt-4 border-t pt-4 text-lg" aria-live="polite">
+            <p data-graph-description>{!! nl2br($test->description) !!}</p>
+            <div data-graph-example-description hidden>
+                <p>{{ __('tests.56-example-intro') }}</p>
+                <ul class="list-disc pl-6">
+                    <li>{{ __('tests.56-example-rule-processing') }}</li>
+                    <li>{{ __('tests.56-example-rule-strategy') }}</li>
+                </ul>
+                <p>{{ __('tests.56-example-advice') }}</p>
+            </div>
+        </div>
+        <x-button class="mt-6" data-show-graph-example>{{ __('tests.56-show-example') }}</x-button>
+    @else
+        <x-test.title :$test class="mt-8" />
+    @endif
 
     <div class="mt-12 mb-20">
         <div class="concept-graph-exercise" data-completed="{{ $completed ? 'true' : 'false' }}">

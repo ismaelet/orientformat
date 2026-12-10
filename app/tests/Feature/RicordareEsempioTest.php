@@ -54,7 +54,7 @@ test('graph submissions persist placements and review renders their correctness 
         ->and($data['boxes'][5]['correct'])->toBeTrue();
 
     $html = $this->get($test->url())->assertOk()->getContent();
-    expect($html)->toContain('data-correct="false"', 'data-correct="true"', __('tests.55-concept-4'))
+    expect($html)->toContain(__('tests.56-show-example'), 'data-graph-example-description', 'data-example-text="'.__('tests.55-concept-9').'"', __('tests.56-example-intro'), 'data-correct="false"', 'data-correct="true"', __('tests.55-concept-4'))
         ->not->toContain('class="reset"', 'class="concept-graph__choices', 'name="field[]"');
 });
 
@@ -66,6 +66,7 @@ test('unfinished graphs have ten submitted answer fields and fixed examples', fu
 
     expect(substr_count($html, 'name="field[]"'))->toBe(10)
         ->and($html)->toContain('class="reset"', 'class="concept-graph__choices')
+        ->and($html)->not->toContain('data-show-graph-example', 'data-example-text')
         ->and($data['boxes'][3]['text'])->toBe('fattori atmosferici')
         ->and($data['boxes'][7]['text'])->toBe('ambiente antropico')
         ->and($data['boxes'][9]['text'])->toBe('mondo organico')

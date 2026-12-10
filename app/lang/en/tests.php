@@ -2018,4 +2018,9 @@ return [
     'problemi-problem-gruppo-question-22' => 'I easily put myself in someone else’s shoes and understand their emotions',
     'problemi-problem-gruppo-question-23' => 'I often notice that results are overestimated or consequences are underestimated',
     'problemi-problem-gruppo-question-24' => 'I immediately notice if something is wrong in a group and suggest discussing it',
+    '56-show-example' => 'Show correct example',
+    '56-example-intro' => 'This is just one example. We can use it to establish two rules for remembering better:',
+    '56-example-rule-processing' => 'material that is actively processed is better understood and remembered;',
+    '56-example-rule-strategy' => 'thinking about how to remember and which strategy to use helps you memorise.',
+    '56-example-advice' => 'Tip: try recreating this map on paper after two days and again after a week. Then check your result on the platform.',
 ];

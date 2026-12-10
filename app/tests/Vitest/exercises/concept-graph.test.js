@@ -34,3 +34,24 @@ test("concepts fill empty graph boxes, cannot replace occupied boxes, and can be
   expect(source.style.display).not.toBe("none");
   expect(target.querySelector("p").textContent).toBe("");
 });
+
+test("the correct example replaces reviewed answers and description without changing saved fields", async () => {
+  document.body.innerHTML = `
+    <button type="button" data-show-graph-example>Mostra esempio corretto</button>
+    <p data-graph-description>Original description</p>
+    <div data-graph-example-description hidden>Example advice</div>
+    <div class="concept-graph-exercise"><p data-example-text="Minerali" data-correct="false">Fauna<span>Errato</span></p></div>
+    <input name="speed" value="25">
+  `;
+  vi.resetModules();
+  await import("../../../resources/js/exercises/pages/skills/ricordare-avanzato/esempio.js");
+  window.dispatchEvent(new Event("load"));
+  document.querySelector("[data-show-graph-example]").click();
+  expect(document.querySelector(".concept-graph-exercise").dataset.example).toBe("true");
+  expect(document.querySelector("[data-example-text]").textContent).toBe("Minerali");
+  expect(document.querySelector("[data-example-text]").dataset.correct).toBe("true");
+  expect(document.querySelector("[data-graph-description]").hidden).toBe(true);
+  expect(document.querySelector("[data-graph-example-description]").hidden).toBe(false);
+  expect(document.querySelector("[data-show-graph-example]").hidden).toBe(true);
+  expect(document.querySelector("input").value).toBe("25");
+});

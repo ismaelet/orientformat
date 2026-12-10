@@ -119,6 +119,18 @@ script.addEventListener("load", async () => {
 document.head.append(script);
 
 ready(() => {
+  document.querySelector("[data-show-graph-example]")?.addEventListener("click", (event) => {
+    document.querySelector(".concept-graph-exercise").dataset.example = "true";
+    all("[data-example-text]").forEach((concept) => {
+      concept.textContent = concept.dataset.exampleText;
+      concept.dataset.correct = "true";
+    });
+    document.querySelector("[data-graph-description]").hidden = true;
+    document.querySelector("[data-graph-example-description]").hidden = false;
+    event.currentTarget.hidden = true;
+    lines.forEach((line) => line.position());
+  });
+
   all(".concept-graph__box:has(.js-field)").forEach((box) => box.classList.add("droppable"));
   bindMatching({
     sources: ".concept-graph__choice",

@@ -36,6 +36,7 @@ class RicordareEsempioHelper implements TestHelperInterface
             $answer = $fixed ? $id : (int) ($answers[$answerIndex++] ?? 0);
             $boxes[$id] = [
                 'fixed' => $fixed,
+                'exampleText' => $concept,
                 'text' => $fixed ? $concept : ($completed ? ($concepts[$answer - 1] ?? __('tests.56-no-answer')) : ''),
                 'correct' => $this->isCorrect($id, $answer),
             ];

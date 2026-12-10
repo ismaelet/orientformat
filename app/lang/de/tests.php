@@ -1939,4 +1939,9 @@ return [
     'problemi-problem-gruppo-question-22' => 'Ich kann mich leicht in die Perspektive eines anderen hineinversetzen und seine Emotionen verstehen',
     'problemi-problem-gruppo-question-23' => 'Oft bemerke ich, dass Ergebnisse überschätzt oder Konsequenzen unterschätzt werden',
     'problemi-problem-gruppo-question-24' => 'Ich merke sofort, wenn in einer Gruppe etwas nicht stimmt, und schlage vor, darüber zu sprechen',
+    '56-show-example' => 'Richtiges Beispiel anzeigen',
+    '56-example-intro' => 'Dies ist nur ein Beispiel. Daraus lassen sich zwei Regeln ableiten, um sich Dinge besser zu merken:',
+    '56-example-rule-processing' => 'Lernstoff, der aktiv verarbeitet wird, wird besser verstanden und behalten;',
+    '56-example-rule-strategy' => 'sich zu überlegen, wie man sich etwas merken kann und welche Strategie man dabei verfolgt, hilft beim Einprägen.',
+    '56-example-advice' => 'Tipp: Versuche, diese Mindmap nach zwei Tagen und dann noch einmal nach einer Woche auf einem Blatt Papier nachzuzeichnen. Überprüfe anschließend dein Ergebnis auf der Plattform.',
 ];
