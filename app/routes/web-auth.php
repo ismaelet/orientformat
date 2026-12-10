@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RecoverController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetController;
+use App\Http\Middleware\ValidateEmailVerificationSignature;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -30,7 +31,7 @@ Route::get('/email/verify', [EmailVerificationController::class, 'notice'])
     ->middleware('auth')
     ->name('verification.notice');
 Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-    ->middleware(['auth', 'signed'])
+    ->middleware(['auth', ValidateEmailVerificationSignature::class])
     ->name('verification.verify');
 Route::post('/email/verification-notification', [EmailVerificationController::class, 'send'])
     ->middleware(['auth', 'throttle:6,1'])
