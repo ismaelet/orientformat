@@ -5,6 +5,7 @@
 /app/public/build
 /app/public/hot
 /app/public/storage
+/app/public/vendor/filament/
 /app/playwright/.cache/
 /app/playwright/.auth/
 /app/playwright-report/

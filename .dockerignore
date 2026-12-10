@@ -1,5 +1,6 @@
 app/node_modules
 app/public/build
+app/public/vendor/filament
 app/storage/app/filament_exports
 app/storage/framework/cache
 app/storage/framework/sessions

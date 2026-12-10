@@ -139,6 +139,12 @@ step when building with Composer's `--no-scripts`: stale published assets can br
 table actions and notifications even when the PHP code is up to date. Rebuild and
 redeploy the image to apply this fix to an existing deployment.
 
+Filament assets use a directory versioned by `composer.lock`, ensuring browsers
+request fresh files after dependency updates instead of reusing stale cached
+scripts. After updating dependencies locally, run `php artisan filament:assets`
+as well. The production image publishes this directory automatically. Users with
+an already-open page need to reload it after deployment.
+
 The test-result history migration moves older results into `results_tests_archive`
 and keeps the highest result ID for each student and test in `results_tests`. Pause
 test-result writes while deploying both the migration and matching application code.
