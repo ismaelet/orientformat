@@ -242,13 +242,23 @@ class Test extends Model
      */
     public function helper(): ?object
     {
-        if (class_exists($this->helperClass())) {
-            $className = $this->helperClass();
+        $className = $this->helperClass();
+        $testSpecificClassName = $this->specificHelperClass();
 
-            return new $className;
+        foreach (array_unique([$className, $testSpecificClassName]) as $candidate) {
+            if (class_exists($candidate)) {
+                return new $candidate;
+            }
         }
 
         return null;
+    }
+
+    private function specificHelperClass(): string
+    {
+        $className = $this->section->slug.'-'.$this->slug;
+
+        return 'App\\Helpers\\Tests\\'.ucfirst(str()->camel($className)).'Helper';
     }
 
     /**
