@@ -44,13 +44,11 @@ TestLogic::setParameterCount(count($sentences))::setTestSubmitFunction(function 
     $correctAnswerCount = 0;
 
     foreach ($correctAnswers as $answerKey => $correctAnswer) {
-        $answer = $_POST['field-'.$answerKey];
+        $answer = $_POST['field'][$answerKey] ?? null;
 
         if ($answer == $correctAnswer) {
             $correctAnswerCount++;
         }
-
-        $_POST['field'][] = $answer;
     }
 
     return round($correctAnswerCount / $count * 100);

@@ -8,8 +8,9 @@
 	<div class="sentences grid" data-spacing="700">
 
 		<?php foreach ($sentences as $sentenceKey => $sentence) { ?>
+			<?php $result = legacy_test()->rawResults[$sentenceKey] ?? null; ?>
 
-			<div class="sentence grid <?= legacy_test()->completed ? (legacy_test()->rawResults[$sentenceKey] == $correctAnswers[$sentenceKey] ? 'correct' : 'wrong') : null ?>" data-spacing="400">
+			<div class="sentence grid <?= legacy_test()->completed ? ($result == $correctAnswers[$sentenceKey] ? 'correct' : 'wrong') : null ?>" data-spacing="400">
 				<p class="original-sentence"><?= $sentence['original'] ?></p>
 
 				<div class="choices grid" data-spacing="200">
@@ -17,7 +18,7 @@
 					<?php foreach ($sentence['choices'] as $choiceKey => $choice) { ?>
 
 						<label class="checkbox choice">
-							<input type="radio" class="js-field" name="field-<?= $sentenceKey ?>" value="<?= $choiceKey + 1 ?>" <?= legacy_test()->completed && legacy_test()->rawResults[$sentenceKey] == $choiceKey + 1 ? 'checked' : null ?> <?= legacy_test()->completed ? 'disabled' : null ?>>
+							<input type="radio" class="js-field" name="field[<?= $sentenceKey ?>]" value="<?= $choiceKey + 1 ?>" <?= legacy_test()->completed && $result == $choiceKey + 1 ? 'checked' : null ?> <?= legacy_test()->completed ? 'disabled' : null ?>>
 							<span></span>
 							<p><?= $choice ?></p>
 						</label>

@@ -8,8 +8,9 @@
 	<div class="sentences grid" data-spacing="700">
 
 		<?php foreach ($sentences as $sentenceKey => $sentence) { ?>
+			<?php $result = legacy_test()->rawResults[$sentenceKey] ?? null; ?>
 
-			<div class="sentence surface grid <?= legacy_test()->completed ? (strtolower(legacy_test()->rawResults[$sentenceKey]) == strtolower($correctAnswers[$sentenceKey]) ? 'correct' : 'wrong') : 0 ?>" data-spacing="700">
+			<div class="sentence surface grid <?= legacy_test()->completed ? (strtolower($result ?? '') == strtolower($correctAnswers[$sentenceKey]) ? 'correct' : 'wrong') : 0 ?>" data-spacing="700">
 				<div class="grid" data-spacing="400">
 					<h3 class="subsection-title">Discorso indiretto</h3>
 					<p class=""><?= $sentence[0] ?></p>
