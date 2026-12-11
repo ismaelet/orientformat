@@ -20,6 +20,12 @@
       "problemMatcher": []
     },
     {
+      "label": "OrientFormat: Stop containers in production",
+      "type": "shell",
+      "command": "sshpass -f ~/.ssh/orientformat-password ssh -t orientformat 'cd /products/software/docker/orientamentoformativo && /usr/bin/docker-compose-wrapper.sh -f production-compose.yml down'",
+      "problemMatcher": []
+    },
+    {
       "label": "OrientFormat: Migrate in production",
       "type": "shell",
       "command": "sshpass -f ~/.ssh/orientformat-password ssh orientformat 'cd /products/software/docker/orientamentoformativo && /usr/bin/docker-compose-wrapper.sh -f production-compose.yml exec -T app php artisan migrate --force'",
