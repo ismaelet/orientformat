@@ -5,8 +5,8 @@ use Legacy\Activity\Test as LegacyTest;
 
 $controllers = collect(glob(__DIR__.'/../../app/Http/Controllers/Activities/Tests/*.php'))
     ->map(fn (string $file) => basename($file, '.php'))
-    // _Test is a template stub; Test188 extends the removed Test187 and is already broken
-    ->reject(fn (string $name) => in_array($name, ['_Test', 'Test188'], true))
+    // _Test is a template stub.
+    ->reject(fn (string $name) => $name === '_Test')
     ->values();
 
 test('specific test controllers autoload and extend the modern base controller', function (string $name): void {
