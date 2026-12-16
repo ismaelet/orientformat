@@ -688,8 +688,6 @@
     </style>
 @endPushOnce
 
-
-
 <header class="site-header <?= $header['color'] ?> <?= $header['floating'] ? 'floating' : '' ?>">
     <div id="h-pan">
         <div id="h-bgr" class="bgr bg-secondary"></div>
@@ -698,7 +696,7 @@
             <!-- Left bar -->
             <section id="h-nav-lef" class="h-nav-bar">
                 <!-- Logo -->
-                <a href="<?= config('custom.contacts.web.url') ?>" id="h-logo" class="flex items-center">
+                <a href="{{ route('home') }}" id="h-logo" class="flex items-center">
                     <img src="<?= Vite::image('logo/logo_blue.png') ?>" alt="" />
                 </a>
             </section>
@@ -786,7 +784,12 @@
                 <!-- Mobile menu -->
                 <div id="h-mob-pan" class="txt-rig block lg:hidden">
                     <!-- Mobile icon -->
-                    <input type="checkbox" id="h-cbxM" class="hidden" onclick="document.getElementById('h-pan').classList.toggle('h-open')" />
+                    <input
+                        type="checkbox"
+                        id="h-cbxM"
+                        class="hidden"
+                        onclick="document.getElementById('h-pan').classList.toggle('h-open')"
+                    />
 
                     <label id="h-icoM-box" for="h-cbxM" class="">
                         <div id="h-icoM-line1" class="h-icoM-line">
