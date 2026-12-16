@@ -180,6 +180,21 @@ class Table extends Component implements HasActions, HasSchemas, HasTable
                             ->send();
                     })
                     ->schema([
+                        Select::make('referentId')
+                            ->label('Tutor della classe')
+                            ->options(fn () => $this->school->teachers()
+                                ->whereHas('user')
+                                ->with('user')
+                                ->get()
+                                ->sortBy('inverted_full_name')
+                                ->mapWithKeys(fn (Teacher $teacher) => [
+                                    $teacher->id => $teacher->inverted_full_name ?: "Docente #{$teacher->id}",
+                                ])
+                                ->all())
+                            ->default(fn () => teacher()?->id)
+                            ->searchable()
+                            ->preload()
+                            ->required(),
                         FusedGroup::make([
                             Select::make('grade')
                                 ->label('Anno')

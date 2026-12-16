@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 class SchoolClass extends Model
 {
@@ -277,6 +278,19 @@ class SchoolClass extends Model
     {
         $letter = strtoupper($data['letter']);
         $referentId = teacher()->id ?: administrator()->id;
+        if (is_administrator() && array_key_exists('referentId', $data)) {
+            $referent = Teacher::where('school_id', $data['schoolId'])
+                ->whereHas('user')
+                ->find($data['referentId']);
+
+            if (! $referent) {
+                throw ValidationException::withMessages([
+                    'referentId' => 'Seleziona un docente della scuola come tutor della classe.',
+                ]);
+            }
+
+            $referentId = $referent->id;
+        }
         $code = bin2hex(random_bytes(5));
         $startingYear = (date('n') < 9) ? date('Y', strtotime('-1 year')) : date('Y');
         $name = ClassHelper::generateName($data['grade'], $letter);
@@ -303,6 +317,7 @@ class SchoolClass extends Model
         ]);
 
         teacher()->school_classes()->attach($class->id);
+        $class->teachers()->syncWithoutDetaching([$referentId]);
 
         return $class;
     }
