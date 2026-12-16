@@ -12,6 +12,9 @@ Route::get('locale/{locale}', [LocaleController::class, 'switchLocale'])->name('
 // Home
 Route::get('', [HomeController::class, 'index'])->middleware(['auth', Locale::class])->name('home');
 
+// Privacy
+Route::view('privacy', 'privacy')->name('privacy');
+
 // Help
 Route::get('help', [HelpController::class, 'index'])->name('help');
 

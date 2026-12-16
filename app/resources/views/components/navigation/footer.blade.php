@@ -12,7 +12,7 @@
 	    ],
 	    [
 	        'title' => 'Legali',
-	        'links' => [['C.F. 96023310228']],
+	        'links' => [['Informativa per la privacy', route('privacy')], ['C.F. 96023310228']],
 	    ],
 	    [
 	        'title' => 'Link utili',
