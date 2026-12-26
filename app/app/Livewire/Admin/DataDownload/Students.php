@@ -41,9 +41,7 @@ class Students extends Component
     public function downloadData()
     {
 
-        $data = [];
-
-        $students = Student::orderBy('created_at')
+        $students = Student::orderBy('created_at')->orderBy('id')
             ->with('user', 'class.school', 'class.grade_level');
 
         if ($this->schoolYear) {
@@ -66,49 +64,58 @@ class Students extends Component
             $students = $students->whereHas('class.grade_level', fn ($query) => $query->where('is_highschool', $this->schoolType === 'highschool'));
         }
 
-        $students = $students->get();
-
-        foreach ($students as $student) {
-            $gradeLevel = $this->schoolYear ? $student->class?->gradeLevelAt($this->schoolYear) : $student->class?->grade_level;
-
-            // Filter by course year if specified
-            if ($this->courseYear && ($gradeLevel?->school_relative_number ?? null) != $this->courseYear) {
-                continue;
-            }
-
-            $data[] = [
-                'ID' => $student->id,
-                'Cognome' => $student->user->last_name,
-                'Nome' => $student->user->first_name,
-                'Classe' => $student->class?->name ?? '.',
-                'Scuola' => $student->class->school?->name ?? '.',
-                'Scuola superiore' => $student->class?->grade_level?->is_highschool ? 'Sì' : 'No',
-
-                $this->schoolYear ? 'Anno di corso nel '.$this->schoolYear : 'Anno di corso' => $gradeLevel?->school_relative_number ?? '.',
-
-                'Anno di fine corso' => $student->class?->ended ? $student->class?->lastActiveYear() : '.',
-
-                'Registrato/a il' => $student->created_at->format('d/m/Y'),
-            ];
-        }
-
-        if (empty($data)) {
-            return session()->flash('error', 'Nessun dato trovato con i parametri selezionati.');
-        }
-
         $fileName = 'Lista_Studenti_'.now()->format('Ymd_His').'.csv';
-
-        $filePath = storage_path('app/'.$fileName);
+        $filePath = tempnam(storage_path('app'), 'students_');
         $handle = fopen($filePath, 'w');
+        $hasRows = false;
 
-        fputcsv($handle, array_map(fn ($field) => ucfirst($field), array_keys($data[0] ?? [])));
+        try {
+            foreach ($students->lazy(500) as $student) {
+                $gradeLevel = $this->schoolYear ? $student->class?->gradeLevelAt($this->schoolYear) : $student->class?->grade_level;
 
-        foreach ($data as $student) {
-            fputcsv($handle, $student);
+                // Filter by course year if specified
+                if ($this->courseYear && ($gradeLevel?->school_relative_number ?? null) != $this->courseYear) {
+                    continue;
+                }
+
+                $row = [
+                    'ID' => $student->id,
+                    'Cognome' => $student->user->last_name,
+                    'Nome' => $student->user->first_name,
+                    'Classe' => $student->class?->name ?? '.',
+                    'Scuola' => $student->class->school?->name ?? '.',
+                    'Scuola superiore' => $student->class?->grade_level?->is_highschool ? 'Sì' : 'No',
+
+                    $this->schoolYear ? 'Anno di corso nel '.$this->schoolYear : 'Anno di corso' => $gradeLevel?->school_relative_number ?? '.',
+
+                    'Anno di fine corso' => $student->class?->ended ? $student->class?->lastActiveYear() : '.',
+
+                    'Registrato/a il' => $student->created_at->format('d/m/Y'),
+                ];
+
+                if (! $hasRows) {
+                    fputcsv($handle, array_keys($row));
+                    $hasRows = true;
+                }
+
+                fputcsv($handle, $row);
+            }
+        } catch (\Throwable $exception) {
+            fclose($handle);
+            unlink($filePath);
+
+            throw $exception;
         }
 
         fclose($handle);
 
-        return response()->download($filePath)->deleteFileAfterSend(true);
+        if (! $hasRows) {
+            unlink($filePath);
+
+            return session()->flash('error', 'Nessun dato trovato con i parametri selezionati.');
+        }
+
+        return response()->download($filePath, $fileName, ['Content-Type' => 'text/csv'])
+            ->deleteFileAfterSend(true);
     }
 }
